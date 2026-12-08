@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operating Systems — OZH 2 Module (EN) Тест Тренажер</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.15);
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-hover: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #059669;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #dc2626;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --warning: #d97706;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mode-btn {
+      flex: 1 1 160px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Stats & Progress */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+    }
+
+    body.light .badge {
+      color: #1d4ed8;
+    }
+
+    .badge.multi {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .option-item:hover:not(.locked) {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.12);
+    }
+
+    .option-item.correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+    }
+
+    .option-marker {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .option-item.single .option-marker {
+      border-radius: 50%;
+    }
+
+    .option-item.selected .option-marker {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .option-item.correct .option-marker {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-item.wrong .option-marker {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .feedback-box.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Question Map / Grid */
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .map-dot {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .map-dot.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .map-dot.done-ok {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .map-dot.done-err {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .map-dot.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Study / All Questions List */
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .study-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .study-q {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .study-opt {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      border: 1px solid transparent;
+    }
+
+    .study-opt.is-right {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Exam Setup & Results */
+    .setup-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .result-score {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 16px;
+      }
+      .q-text {
+        font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Operating Systems — OZH 2 Module (EN)</h1>
+        <p>Барлығы 91 сұрақ • 1, 2 және 3 жауапты тесттер</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="shuffleToggle" title="Жауап нұсқаларын араластыру">🔀 Нұсқаларды араластыру: ҚОСУЛЫ</button>
+        <button class="btn" id="themeToggle" title="Тақырыпты ауыстыру">🌙 / ☀️</button>
+      </div>
+    </header>
+
+    <div class="mode-bar">
+      <button class="mode-btn active" data-mode="practice">🎯 Жаттығу (Барлық 91 сұрақ)</button>
+      <button class="mode-btn" data-mode="exam">⏱️ Емтихан режимі (40 сұрақ)</button>
+      <button class="mode-btn" data-mode="mistakes">❌ Қатемен жұмыс (<span id="mistakeCountBadge">0</span>)</button>
+      <button class="mode-btn" data-mode="study">📚 Барлық сұрақтар + Жауаптар</button>
+    </div>
+
+    <!-- PRACTICE / MISTAKES VIEW -->
+    <section id="practiceSection">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="statCurrent">1 / 91</div>
+          <div class="stat-label">Ағымдағы сұрақ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color: var(--success)" id="statCorrect">0</div>
+          <div class="stat-label">Дұрыс жауап</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color: var(--danger)" id="statWrong">0</div>
+          <div class="stat-label">Қате жауап</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statPercent">0%</div>
+          <div class="stat-label">Нәтиже</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="practiceProgress"></div>
+      </div>
+
+      <div class="card" id="practiceCard">
+        <div class="q-meta">
+          <span class="badge" id="qNumberBadge">Сұрақ #1</span>
+          <span class="badge multi" id="qTypeBadge">1 дұрыс жауап</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options-list" id="optionsList"></div>
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <div class="nav-controls">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="prevBtn">⬅️ Алдыңғы</button>
+            <button class="btn" id="nextBtn">Келесі ➡️</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="checkBtn">Тексеру ✓</button>
+            <button class="btn" id="resetPracticeBtn">🔄 Қайта бастау</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>Сұрақтар навигациясы:</strong>
+          <span style="font-size:0.82rem; color:var(--text-muted);">Жасыл — дұрыс, Қызыл — қате</span>
+        </div>
+        <div class="q-map" id="questionMap"></div>
+      </div>
+    </section>
+
+    <!-- EXAM VIEW -->
+    <section id="examSection" class="hidden">
+      <div class="card" id="examSetupCard">
+        <div class="setup-box">
+          <h2>⏱️ Емтихан режимі</h2>
+          <p style="color: var(--text-muted);">
+            Кездейсоқ 40 сұрақ таңдалады (1, 2 және 3 жауапты сұрақтар аралас). Уақыт шектеуі: 40 минут.
+          </p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="startExam40Btn">Бастау (40 сұрақ)</button>
+            <button class="btn" id="startExamAllBtn">Барлық 91 сұрақпен емтихан</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="examActiveArea" class="hidden">
+        <div class="card">
+          <div class="q-meta">
+            <span class="badge" id="examQBadge">Сұрақ 1 / 40</span>
+            <span class="badge multi" id="examTypeBadge">1 дұрыс жауап</span>
+            <span class="timer-pill" id="examTimer">40:00</span>
+          </div>
+          <div class="q-text" id="examQText"></div>
+          <div class="options-list" id="examOptionsList"></div>
+
+          <div class="nav-controls">
+            <div style="display:flex; gap:8px;">
+              <button class="btn" id="examPrevBtn">⬅️ Алдыңғы</button>
+              <button class="btn" id="examNextBtn">Келесі ➡️</button>
+            </div>
+            <button class="btn btn-success" id="finishExamBtn">Емтиханды аяқтау 🏁</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong>Емтихан сұрақтары:</strong>
+          <div class="q-map" id="examMap"></div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="examResultCard">
+        <div style="text-align:center; margin-bottom:20px;">
+          <h2>Емтихан нәтижесі</h2>
+          <div class="result-score" id="examScoreText">0 / 40</div>
+          <p id="examPercentText" style="color:var(--text-muted); margin-bottom:14px;"></p>
+          <button class="btn btn-primary" id="restartExamBtn">Қайта тапсыру 🔄</button>
+        </div>
+        <div id="examReviewList"></div>
+      </div>
+    </section>
+
+    <!-- STUDY VIEW -->
+    <section id="studySection" class="hidden">
+      <div class="search-bar">
+        <input type="text" class="search-input" id="studySearch" placeholder="Сұрақ немесе жауап бойынша іздеу..." />
+        <select class="btn" id="studyFilter">
+          <option value="all">Барлығы (91)</option>
+          <option value="question">1 жауапты (65)</option>
+          <option value="question2">2 жауапты (12)</option>
+          <option value="question3">3 жауапты (14)</option>
+        </select>
+      </div>
+      <div id="studyList"></div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 2, "type": "question", "maxSelect": 1, "question": "Physical RAM is", "options": ["An ordered set of RAM cells.", "The connection of memory with cells", "Information components of the processor", "The set of all possible address values", "The ability to organize the computing process efficiently in RAM"], "correct": [0]}, {"id": 3, "type": "question", "maxSelect": 1, "question": "Indicate into which contiguous sections RAM is divided", "options": ["Static, dynamic", "Static, free-area", "Dynamic, multicore", "Segment, virtual", "Multitasking, free-area"], "correct": [0]}, {"id": 4, "type": "question", "maxSelect": 1, "question": "When working with a disk, the operating system uses its own unit of disk space. What is this unit called?", "options": ["cluster", "sector", "track", "partition", "cell"], "correct": [0]}, {"id": 5, "type": "question", "maxSelect": 1, "question": "What determines the potential capabilities, technical and user parameters of operating systems?", "options": ["System architecture", "Addresses", "RAM", "Virtual memory", "Segment"], "correct": [0]}, {"id": 6, "type": "question", "maxSelect": 1, "question": "Which of the following is not considered an object of the Windows operating system?", "options": ["processor.", "taskbar", "folder", "file", "desktop"], "correct": [0]}, {"id": 7, "type": "question", "maxSelect": 1, "question": "Indicate the basic principles of building an operating system", "options": ["Modularity, virtualization, mobility, generation of operating systems from software components", "Modularity and mobility", "Definiteness, virtualization", "Multiprogramming, segmentation and generation", "Static and dynamic"], "correct": [0]}, {"id": 8, "type": "question", "maxSelect": 1, "question": "What kind of software does an operating system belong to?", "options": ["system software", "software", "application software", "instrumental (tool) software", "information and technical support"], "correct": [0]}, {"id": 9, "type": "question", "maxSelect": 1, "question": "Indicate the function of the modular principle", "options": ["Being placed in RAM, it ensures efficient organization of the computing process", "abstraction of real resources, maximization of their properties", "fast transition of the operating system to other information platforms", "adding applications and introducing changes to operating systems", "servicing modular and interchangeable extensions"], "correct": [0]}, {"id": 10, "type": "question", "maxSelect": 1, "question": "Indicate the component that is not part of the standard interface of the Windows operating system", "options": ["command input line.", "work area, tools (toolbars)", "help system", "control elements (minimize, maximize, close, etc.)", "no correct answer"], "correct": [0]}, {"id": 11, "type": "question", "maxSelect": 1, "question": "Indicate the service function of the microkernel", "options": ["Virtual memory management, organization of communication between processes, management of input/output and interrupts", "Servicing modular and interchangeable extensions", "Synchronization of objects", "Using all the capabilities of the processor", "All answers are correct"], "correct": [0]}, {"id": 12, "type": "question", "maxSelect": 1, "question": "Internal commands are", "options": ["commands built into DOS", "commands that have the extensions .sys, .exe, .com", "commands that have the extensions .txt, .doc", "commands intended for creating files and directories", "All answers are correct"], "correct": [0]}, {"id": 13, "type": "question", "maxSelect": 1, "question": "Indicate the function of the virtualization principle", "options": ["It gives the ability to abstract real resources and minimize their properties", "The ability to organize the computing process efficiently by being placed in RAM", "servicing modular and interchangeable extensions", "the ability to use discrete space efficiently", "support for large-capacity disks"], "correct": [0]}, {"id": 14, "type": "question", "maxSelect": 1, "question": "Function of the mobile principle", "options": ["The ability of the operating system to quickly move to other information platforms", "Support for large-capacity disks", "Servicing modular and interchangeable extensions", "Virtual memory management, organization of communication between processes", "All answers are correct"], "correct": [0]}, {"id": 15, "type": "question", "maxSelect": 1, "question": "Function of external memory", "options": ["long-term storage of information independent of the moment in time", "storing information inside the computer", "storing operational, frequently changing information in the process of solving a problem", "processing information at the current moment in time", "All answers are correct"], "correct": [0]}, {"id": 16, "type": "question", "maxSelect": 1, "question": "In which operating systems is the NTFS system mostly used?", "options": ["Windows 2000, XP.", "Windows 95, 98", "Windows, UNIX", "OS/2, MS DOS", "UNIX, Windows ME"], "correct": [0]}, {"id": 17, "type": "question", "maxSelect": 1, "question": "Indicate the correct statement", "options": ["Internal memory is high-speed memory of limited capacity", "Internal memory is intended for long-term storage of information", "Internal memory performs logical and arithmetic operations", "Internal memory is memory intended for operational storage of programs and data", "Magnetic disk storage devices are devices intended for storing large volumes of information"], "correct": [0]}, {"id": 18, "type": "question", "maxSelect": 1, "question": "Indicate the file system that supports large-capacity disks, parallel processing of data streams, creation of file attributes, and ensures security for files and directories", "options": ["N T F S", "User", "ATFS", "Speedisk", "NFS"], "correct": [0]}, {"id": 19, "type": "question", "maxSelect": 1, "question": "Name the components of the kernel", "options": ["Kernel, User, GDI", "GBB, User", "ATS, NTFS", "Kernel, GDI", "Plug and Play"], "correct": [0]}, {"id": 20, "type": "question", "maxSelect": 1, "question": "Indicate the function of the Kernel module", "options": ["Process scheduling, support for thread execution, synchronization of objects, working with files", "Virtual memory management, organization of communication between processes, management of input/output and interrupts", "Efficient use of discrete space", "Organization of communication between processes", "Support for large-capacity disks, parallel processing of data streams"], "correct": [0]}, {"id": 21, "type": "question", "maxSelect": 1, "question": "Indicate the function of the User module", "options": ["Managing input via the keyboard and pointing devices and managing output via the user interface", "Support for large-capacity disks, parallel processing of data streams, creation of file attributes", "Being placed in RAM, efficient organization of the computing process", "Efficient use of discrete space", "No correct answer"], "correct": [0]}, {"id": 22, "type": "question", "maxSelect": 1, "question": "Indicate the function of the GDI module", "options": ["Managing the operation of the device's graphics drivers", "Support for large-capacity disks", "Process scheduling, synchronization of objects", "Efficient use of discrete space", "Memory management"], "correct": [0]}, {"id": 23, "type": "question", "maxSelect": 1, "question": "What is the registry?", "options": ["A centralized information database", "a mechanism of enabling and operation", "a signal mechanism", "a mechanism for automatic detection of devices", "a virtual request"], "correct": [0]}, {"id": 24, "type": "question", "maxSelect": 1, "question": "A named area of external memory into which data can be written and from which data can be read", "options": ["File", "directory", "partition", "cluster", "kernel"], "correct": [0]}, {"id": 25, "type": "question", "maxSelect": 1, "question": "The operating system interface is", "options": ["A special interface of system and application programs", "Changes in the order of task execution and their interrelations", "Input/output management, organization of a virtual request", "A program that works with signal mechanisms and mail pipelines", "An environment for organizing parallel processing of data streams"], "correct": [0]}, {"id": 26, "type": "question", "maxSelect": 1, "question": "Into how many logical segments is the memory image of the UNIX operating system divided?", "options": ["3.", "4", "2", "5", "1"], "correct": [0]}, {"id": 27, "type": "question", "maxSelect": 1, "question": "A small program specially written for the purpose of causing damage is", "options": ["Computer virus", "logical memory", "special file", "root directory", "Algorithm"], "correct": [0]}, {"id": 28, "type": "question", "maxSelect": 1, "question": "A virus that is permanently stored in the computer's RAM is called a ... virus", "options": ["Resident", "Non-resident", "Undefined", "Derivative", "Logical"], "correct": [0]}, {"id": 29, "type": "question", "maxSelect": 1, "question": "Indicate the program used to merge fragments of files that have been broken apart and scattered on disks", "options": ["Defrag.", "FAT32", "Scandisk", "Sony Vegas Pro", "File Splitter and Joiner"], "correct": [0]}, {"id": 30, "type": "question", "maxSelect": 1, "question": "Paged pool memory is", "options": ["The amount of the kernel's paged virtual memory allocated to a process by the kernel or by drivers", "The amount of virtual memory allocated to a process", "The amount of memory in the private working set plus the amount of memory used by the process that cannot be shared with other processes", "The total processor time, in seconds, allocated to the process since the moment it started", "The number of currently running threads of the process"], "correct": [0]}, {"id": 31, "type": "question", "maxSelect": 1, "question": "What is the special information structure created for each process (task descriptor, task control block) called?", "options": ["Descriptor", "identifier", "supervisor", "context", "constructor"], "correct": [0]}, {"id": 32, "type": "question", "maxSelect": 1, "question": "When a process is interrupted before it has finished, what is the information in the protected memory area (or the address of such an area), where the current values of the processor registers are stored, called?", "options": ["task context", "task cluster", "task descriptor", "task supervisor", "task identifier"], "correct": [0]}, {"id": 33, "type": "question", "maxSelect": 1, "question": "In the Windows operating system, what is any action or occurrence that is recorded in a log or requires notifying users or administrators called?", "options": ["Event", "account", "interrupt", "transaction", "input-output"], "correct": [0]}, {"id": 34, "type": "question", "maxSelect": 1, "question": "Where are events registered and stored in the operating system?", "options": ["In event logs", "in contents", "in the constructor", "in a system file", "in the registrar"], "correct": [0]}, {"id": 35, "type": "question", "maxSelect": 1, "question": "Events:", "options": ["provide important chronological information", "are responsible for security", "identify and prevent errors and carry out diagnostics", "all answers are correct", "help to carry out system monitoring"], "correct": [0]}, {"id": 36, "type": "question", "maxSelect": 1, "question": "The \"Event Viewer\" program is", "options": ["A snap-in of the management console (MMC) intended for viewing and managing event logs", "the shell of the operating system", "an event recorder that keeps track of all events", "a transaction log", "a data bank in which the current values of the processor registers are stored"], "correct": [0]}, {"id": 37, "type": "question", "maxSelect": 1, "question": "What is the place that stores information about the resources of a process and the permission to use them (pointers to open files, information about unfinished input/output operations, etc.) called?", "options": ["Descriptor", "identifier", "supervisor", "context", "cluster"], "correct": [0]}, {"id": 38, "type": "question", "maxSelect": 1, "question": "Indicate the operations that are not within the competence of the \"Event Viewer\" program", "options": ["Changing the settings of user accounts", "viewing events of specific logs", "applying event filters and saving them as custom views for future use", "creating subscriptions to events and managing them", "assigning the performance of specific actions upon the occurrence of a certain event"], "correct": [0]}, {"id": 39, "type": "question", "maxSelect": 1, "question": "What is the Windows log that stores events related to specific applications called?", "options": ["Application", "Security", "Setup", "System", "Windows PowerShell"], "correct": [0]}, {"id": 40, "type": "question", "maxSelect": 1, "question": "In which log are events related to the use of the PowerShell shell recorded?", "options": ["Windows PowerShell log", "Applications log", "Security log", "Hardware Events log", "System log"], "correct": [0]}, {"id": 41, "type": "question", "maxSelect": 1, "question": "This log stores events of the operating system or its components, for example, failures during the startup of services or the initialization of drivers, general system-wide messages and other messages related to the system. Which log is described?", "options": ["System log", "Hardware Events log", "Windows PowerShell log", "Applications log", "Security log"], "correct": [0]}, {"id": 42, "type": "question", "maxSelect": 1, "question": "What levels of importance can the system log and the application log of events have?", "options": ["all answers are correct", "notice", "warning", "error, critical error", "failure audit, success audit"], "correct": [0]}, {"id": 43, "type": "question", "maxSelect": 1, "question": "The time spent executing user-mode instructions of the central processor (CPU), in CPU ticks, is", "options": ["processor busyness", "CPU load", "CPU time", "descriptor", "interrupt"], "correct": [0]}, {"id": 44, "type": "question", "maxSelect": 1, "question": "What is the system program used for comprehensive monitoring and management of running programs and network activity called? With the help of this program, you can manage any process taking place on the computer.", "options": ["Task Manager", "Event Viewer", "Accounts", "System Monitor", "MMC consoles"], "correct": [0]}, {"id": 45, "type": "question", "maxSelect": 1, "question": "What is the management console snap-in that provides tools for analyzing system performance called?", "options": ["System Monitor", "MMC consoles", "Task Manager", "Event Viewer", "Accounts"], "correct": [0]}, {"id": 46, "type": "question", "maxSelect": 1, "question": "Name the tools for assessing the state or activity of a system that may be part of the operating system or part of individual applications", "options": ["Performance counters", "Thread counters", "Descriptors", "Contents", "Consoles"], "correct": [0]}, {"id": 47, "type": "question", "maxSelect": 1, "question": "Function of the ScanDisk program", "options": ["Checking the disk", "Archiving files", "Formatting the disk", "Defragmenting the disk", "Activating Windows"], "correct": [0]}, {"id": 48, "type": "question", "maxSelect": 1, "question": "What is the manager that controls memory allocation, registration, page clearing and placement called?", "options": ["Virtual memory manager", "Task manager", "Memory management", "Descriptors", "Consoles"], "correct": [0]}, {"id": 49, "type": "question", "maxSelect": 1, "question": "Which memory model is used in the Windows NT operating system?", "options": ["flat model", "virtual model", "spatial model", "plane model", "adaptive model"], "correct": [0]}, {"id": 50, "type": "question", "maxSelect": 1, "question": "What are the programs that provide service functions to the user and extend the standard capabilities of computer hardware and operating systems called?", "options": ["Utilities", "drivers", "scanners", "dispatchers", "peripherals"], "correct": [0]}, {"id": 51, "type": "question", "maxSelect": 1, "question": "Command to open a file in an archive", "options": ["Extract files", "Creating archive", "Add files", "Add to archive", "Add dialog"], "correct": [0]}, {"id": 52, "type": "question", "maxSelect": 1, "question": "Command to go to the disk defragmentation utility", "options": ["Accessories - Disk Defragmenter", "Accessories - System Tools - Disk Defragmenter", "Context menu - Disk Defragmenter", "My Computer - Disk Defragmenter", "All answers are correct"], "correct": [0]}, {"id": 53, "type": "question", "maxSelect": 1, "question": "Main tasks of the ScanDisk program", "options": ["Checking the disk", "formatting the disk", "archiving files", "defragmenting the disk", "activating Windows"], "correct": [0]}, {"id": 54, "type": "question", "maxSelect": 1, "question": "Disk defragmentation is", "options": ["A utility", "document", "file", "special program", "service program"], "correct": [0]}, {"id": 55, "type": "question", "maxSelect": 1, "question": "A standard text editor that uses only one font type", "options": ["Notepad", "Paint", "WordPad", "MS DOS", "calculator"], "correct": [0]}, {"id": 56, "type": "question", "maxSelect": 1, "question": "How can the desktop picture be changed?", "options": ["Start - Control Panel - Appearance and Themes", "Start - Settings - Control Panel - Display", "Start - Settings - Control Panel - Desktop", "Settings - Control Panel - Desktop screen", "left-click on the desktop - Create desktop"], "correct": [0]}, {"id": 57, "type": "question", "maxSelect": 1, "question": "Windows: How is the context menu invoked?", "options": ["Clicking the right mouse button", "Pressing the ALT key", "Clicking the left mouse button", "Pressing the question mark key", "Pressing the CTRL key"], "correct": [0]}, {"id": 58, "type": "question", "maxSelect": 1, "question": "Indicate the antivirus programs:", "options": ["Aidstest, Doctor Web.", "WinRar, WinZip", "WinZip, MS DOS", "Aidstest, WinRar", "UNIX, MS DOS"], "correct": [0]}, {"id": 59, "type": "question", "maxSelect": 1, "question": "Indicate the characteristic that is not typical for modern operating systems", "options": ["providing a large set of system functions to application developers.", "support for multitasking", "support for network functions", "ensuring security and data protection", "ensuring transition between platforms"], "correct": [0]}, {"id": 60, "type": "question", "maxSelect": 1, "question": "Identify the correct statement regarding the concept of \"API function\"", "options": ["API functions define the application programming interface", "API functions do not receive permission to use computer resources when developing applications", "API functions implement the lowest level of the system kernel", "API function is a guide for the software administrator", "API functions are a set of functions of the system implemented in hardware"], "correct": [0]}, {"id": 61, "type": "question", "maxSelect": 1, "question": "Which of the following features is not typical for the Unix operating system?", "options": ["orientation toward the use of a windowed graphical interface", "openness and availability of the source code", "use of the high-level C programming language", "the possibility of moving fairly easily to other hardware platforms", "no correct answer"], "correct": [0]}, {"id": 62, "type": "question", "maxSelect": 1, "question": "What tasks must be solved when creating multiprogramming operating systems?", "options": ["all answers are correct", "protection of the code and data of different applications placed together in main memory", "centralized resource management by the operating system", "switching the processor from one application to another", "there is no need to place the code and data of many applications in main memory at once"], "correct": [0]}, {"id": 63, "type": "question", "maxSelect": 1, "question": "What can be the cause of an internal interrupt?", "options": ["attempting to access a non-existent address and division by zero", "attempting to execute a prohibited instruction", "clicking a mouse button", "entering into the command line a command that does not exist in the system", "entering a command in the Kazakh language"], "correct": [0]}, {"id": 64, "type": "question", "maxSelect": 1, "question": "Which operations define the interaction between the controller and the driver?", "options": ["all answers are correct", "checking the state of the device", "writing data to the controller registers", "reading data from the controller registers", "processing and detecting interrupts from the device"], "correct": [0]}, {"id": 65, "type": "question", "maxSelect": 1, "question": "What is included in the software level of the input/output subsystem?", "options": ["drivers, system calls", "input/output manager", "controllers", "utilities, drivers", "supervisors, semaphores"], "correct": [0]}, {"id": 66, "type": "question", "maxSelect": 1, "question": "What does the composition of the operating system kernel (under normal conditions) include?", "options": ["all answers are correct", "high-level resource managers", "hardware support of operating system functions by the processor", "basic executive modules", "a set of system API functions"], "correct": [0]}, {"id": 67, "type": "question2", "maxSelect": 2, "question": "What are the main advantages of virtual memory?", "options": ["Efficient use of physical memory.", "Isolation of the address space of programs.", "Management only by caching methods.", "Control of file system attributes.", "Support for external devices.", "Static allocation of memory."], "correct": [0, 1]}, {"id": 68, "type": "question2", "maxSelect": 2, "question": "What are the main functions of system calls?", "options": ["Process management.", "Working with files.", "Only management of the command interface.", "Automatic installation of drivers.", "Only monitoring the operation of external devices.", "Hardware-level memory management."], "correct": [0, 1]}, {"id": 69, "type": "question2", "maxSelect": 2, "question": "What is the function of the command interpreter?", "options": ["Receiving and executing commands.", "Executing system calls.", "Only managing network devices.", "Changing the attributes of file systems.", "Automatic memory allocation.", "Management of segment and paged memory."], "correct": [0, 1]}, {"id": 70, "type": "question2", "maxSelect": 2, "question": "What does the context of a process include?", "options": ["The registers and the memory state of the process.", "The state and priority of the process.", "File system attributes.", "Configuration of network interfaces.", "Only the drivers of external devices.", "Command line history."], "correct": [0, 1]}, {"id": 71, "type": "question2", "maxSelect": 2, "question": "Into what types is the architecture of operating systems divided?", "options": ["Microkernel.", "Monolithic.", "Only file system.", "Continuous devices.", "Only command interface.", "Hardware modules."], "correct": [0, 1]}, {"id": 72, "type": "question2", "maxSelect": 2, "question": "What are the main methods of organizing external memory?", "options": ["Paged organization.", "Segmented organization.", "Only virtual memory management.", "Only monitoring the attributes of file systems.", "Checking network interfaces.", "Contiguous memory allocation."], "correct": [0, 1]}, {"id": 73, "type": "question2", "maxSelect": 2, "question": "What are the advantages of dynamic memory allocation?", "options": ["Efficient use of memory.", "Flexible allocation of memory among processes.", "File system caching.", "Command line autocompletion.", "Only hardware memory allocation.", "Automatic installation of file system drivers."], "correct": [0, 1]}, {"id": 74, "type": "question2", "maxSelect": 2, "question": "What are the disadvantages of the static method of memory allocation?", "options": ["Inefficient use of memory.", "Occurrence of fragmentation.", "Automatic memory allocation.", "Only the execution of system calls.", "The possibility of command line autocompletion.", "Only the organization of virtual memory."], "correct": [0, 1]}, {"id": 75, "type": "question2", "maxSelect": 2, "question": "What are the main functions of file systems?", "options": ["Storing and organizing data.", "Managing access to files.", "Only executing system calls.", "Configuring hardware.", "Only working with the command line interface.", "Automatic setting of file attributes."], "correct": [0, 1]}, {"id": 76, "type": "question2", "maxSelect": 2, "question": "How is input/output management carried out in an OS?", "options": ["By using device drivers.", "Through input/output management system calls.", "Only through the use of file systems.", "Through the configuration of network interfaces.", "Automatic saving of files.", "Only through the management of processor time."], "correct": [0, 1]}, {"id": 77, "type": "question2", "maxSelect": 2, "question": "What are the main components of virtual memory?", "options": ["Page table.", "Virtual and physical memory.", "Only the drivers of external devices.", "Saving the command line history.", "Changing the attributes of file systems.", "Working with hardware complexes."], "correct": [0, 1]}, {"id": 78, "type": "question2", "maxSelect": 2, "question": "Which process scheduling algorithms are widely used?", "options": ["Round Robin scheduling.", "First Come, First Served (FCFS).", "Only management of hardware devices.", "Complex memory management.", "Automatic configuration of file systems.", "Only working in command line mode."], "correct": [0, 1]}, {"id": 79, "type": "question3", "maxSelect": 3, "question": "What are the features of a file system?", "options": ["Hierarchy of files.", "Granting access to files.", "Data recovery.", "File synchronization.", "Automatic archiving of files.", "Memory cleaning.", "Allocation of system resources.", "Locking methods."], "correct": [0, 1, 2]}, {"id": 80, "type": "question3", "maxSelect": 3, "question": "What are the methods of process synchronization?", "options": ["Semaphores.", "Mutexes.", "Signals.", "Time metrics.", "Logical time.", "Separation of processes.", "Resource allocation.", "memory"], "correct": [0, 1, 2]}, {"id": 81, "type": "question3", "maxSelect": 3, "question": "What are the security measures of an operating system?", "options": ["Passwords.", "Antivirus.", "Encryption.", "Changing the desktop.", "Updating drivers.", "Deleting a file", "Reinstalling the operating system.", "Automatic removal of programs."], "correct": [0, 1, 2]}, {"id": 82, "type": "question3", "maxSelect": 3, "question": "What are the types of operating systems?", "options": ["Single-user.", "Multi-user.", "Real-time.", "Local network.", "Cross-platform.", "Virtual.", "Mobile.", "Synchronization."], "correct": [0, 1, 2]}, {"id": 83, "type": "question3", "maxSelect": 3, "question": "What interfaces exist in operating systems?", "options": ["Graphical interface.", "Command interface.", "Program interface.", "Virtual interface.", "Dynamic interface.", "Network interface.", "Context interface.", "Touch interface."], "correct": [0, 1, 2]}, {"id": 84, "type": "question3", "maxSelect": 3, "question": "What are the advantages of the modular architecture of operating systems?", "options": ["Convenience.", "Easy extension of the system.", "Easy updating of modules.", "Changes to the user interface.", "Only one kernel.", "Writing complex code.", "Stability.", "Intended for only one function."], "correct": [0, 1, 2]}, {"id": 85, "type": "question3", "maxSelect": 3, "question": "Why is operating system virtualization needed?", "options": ["Efficient use of resources.", "Testing new operating systems.", "Increasing security.", "Using only one system.", "Data encryption.", "Saving memory.", "Using service programs.", "Increasing operating speed."], "correct": [0, 1, 2]}, {"id": 86, "type": "question3", "maxSelect": 3, "question": "Why is memory virtualization needed?", "options": ["Increasing the user's memory.", "Separation of processes.", "Efficient use of memory.", "Data encryption.", "Increasing the speed of processes.", "Memory cleaning.", "Archiving files.", "Caching."], "correct": [0, 1, 2]}, {"id": 87, "type": "question3", "maxSelect": 3, "question": "What are the advantages of the multitasking mode in operating systems?", "options": ["Efficient use of resources.", "Running several programs at the same time.", "Fast management of processes.", "Executing only one task.", "System stability.", "Improvement of the user interface.", "Data encryption.", "Memory saving."], "correct": [0, 1, 2]}, {"id": 88, "type": "question3", "maxSelect": 3, "question": "What are the features of the file system in operating systems?", "options": ["Hierarchy of files.", "Granting access to files.", "Data recovery.", "Automatic deletion of files.", "Renaming files.", "Creating backup copies of files.", "Archiving files.", "Encryption of files."], "correct": [0, 1, 2]}, {"id": 89, "type": "question3", "maxSelect": 3, "question": "What are the methods of memory management?", "options": ["Partitioning.", "Stack.", "Block management.", "Virtual memory.", "Caching.", "Hard disk.", "Dynamic memory.", "Backup memory."], "correct": [0, 1, 2]}, {"id": 90, "type": "question3", "maxSelect": 3, "question": "What are the advantages of the multi-user mode?", "options": ["Efficient allocation of resources.", "Participation of several users.", "High performance.", "Protection of personal files.", "Executing only one task.", "Ease of connecting to a network.", "Data encryption.", "Improvement of the user interface."], "correct": [0, 1, 2]}, {"id": 91, "type": "question3", "maxSelect": 3, "question": "What are the table management mechanisms of operating systems?", "options": ["Process table.", "File table.", "Memory table.", "User table.", "Traffic table.", "Disk table.", "Work table.", "Data table."], "correct": [0, 1, 2]}, {"id": 92, "type": "question3", "maxSelect": 3, "question": "What is the security architecture of operating systems?", "options": ["Identification and authentication.", "Granting access (access levels).", "Data encryption.", "Backup copy of the file system.", "Antivirus programs.", "User interface.", "System updates.", "Network monitoring."], "correct": [0, 1, 2]}];
+
+    // State
+    let shuffleOptions = true;
+    let currentMode = 'practice'; // practice | exam | mistakes | study
+    let activePool = [...QUESTIONS];
+    let currentIdx = 0;
+
+    // Store per question id: { shuffledIndices: [...], selected: Set, checked: bool, isCorrect: bool }
+    let practiceState = {};
+    let mistakeIds = new Set(JSON.parse(localStorage.getItem('os_ozh2_mistakes') || '[]'));
+
+    // Exam state
+    let examPool = [];
+    let examIdx = 0;
+    let examState = {};
+    let examTimerInterval = null;
+    let examSecondsLeft = 2400;
+
+    function saveMistakes() {
+      localStorage.setItem('os_ozh2_mistakes', JSON.stringify([...mistakeIds]));
+      document.getElementById('mistakeCountBadge').textContent = mistakeIds.size;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getQState(store, q) {
+      if (!store[q.id]) {
+        const indices = q.options.map((_, i) => i);
+        store[q.id] = {
+          order: shuffleOptions ? shuffleArray(indices) : indices,
+          selected: new Set(),
+          checked: false,
+          isCorrect: false
+        };
+      }
+      return store[q.id];
+    }
+
+    function typeLabel(q) {
+      if (q.maxSelect === 1) return '1 дұрыс жауап таңдаңыз';
+      if (q.maxSelect === 2) return '2 дұрыс жауап таңдаңыз';
+      return '3 дұрыс жауап таңдаңыз';
+    }
+
+    function renderPractice() {
+      const mistakeBadge = document.getElementById('mistakeCountBadge');
+      mistakeBadge.textContent = mistakeIds.size;
+
+      if (activePool.length === 0) {
+        document.getElementById('qNumberBadge').textContent = 'Сұрақ жоқ';
+        document.getElementById('qTypeBadge').textContent = 'Тамаша!';
+        document.getElementById('qText').textContent = currentMode === 'mistakes'
+          ? 'Қазірше қате жауап берілген сұрақтар жоқ!'
+          : 'Сұрақтар табылмады.';
+        document.getElementById('optionsList').innerHTML = '';
+        document.getElementById('feedbackBox').classList.remove('show');
+        document.getElementById('questionMap').innerHTML = '';
+        return;
+      }
+
+      if (currentIdx >= activePool.length) currentIdx = 0;
+      const q = activePool[currentIdx];
+      const st = getQState(practiceState, q);
+
+      document.getElementById('qNumberBadge').textContent = `Сұрақ #${q.id} (${currentIdx + 1} / ${activePool.length})`;
+      document.getElementById('qTypeBadge').textContent = typeLabel(q);
+      document.getElementById('qText').textContent = q.question;
+
+      const list = document.getElementById('optionsList');
+      list.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+      st.order.forEach((origIdx, visualIdx) => {
+        const div = document.createElement('div');
+        div.className = 'option-item ' + (q.maxSelect === 1 ? 'single' : 'multi');
+        if (st.checked) div.classList.add('locked');
+
+        const isSelected = st.selected.has(origIdx);
+        const isRightOrig = q.correct.includes(origIdx);
+
+        if (isSelected) div.classList.add('selected');
+        if (st.checked) {
+          if (isRightOrig) div.classList.add('correct');
+          else if (isSelected && !isRightOrig) div.classList.add('wrong');
+        }
+
+        div.innerHTML = `
+          <div class="option-marker">${letters[visualIdx] || (visualIdx + 1)}</div>
+          <div class="option-label">${q.options[origIdx]}</div>
+        `;
+
+        div.addEventListener('click', () => {
+          if (st.checked) return;
+          if (q.maxSelect === 1) {
+            st.selected.clear();
+            st.selected.add(origIdx);
+            checkCurrentQuestion();
+          } else {
+            if (st.selected.has(origIdx)) {
+              st.selected.delete(origIdx);
+            } else {
+              if (st.selected.size >= q.maxSelect) {
+                // remove oldest selected
+                const first = st.selected.values().next().value;
+                st.selected.delete(first);
+              }
+              st.selected.add(origIdx);
+            }
+            renderPractice();
+          }
+        });
+
+        list.appendChild(div);
+      });
+
+      const fb = document.getElementById('feedbackBox');
+      if (st.checked) {
+        fb.classList.add('show');
+        if (st.isCorrect) {
+          fb.className = 'feedback-box show ok';
+          fb.textContent = '✅ Дұрыс жауап!';
+        } else {
+          fb.className = 'feedback-box show err';
+          const rightTexts = q.correct.map(i => q.options[i]).join(' | ');
+          fb.textContent = `❌ Қате! Дұрыс жауап: ${rightTexts}`;
+        }
+      } else {
+        fb.className = 'feedback-box';
+        fb.textContent = '';
+      }
+
+      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      document.getElementById('nextBtn').disabled = currentIdx === activePool.length - 1;
+      document.getElementById('checkBtn').disabled = st.checked || st.selected.size === 0;
+
+      updatePracticeStats();
+      renderPracticeMap();
+    }
+
+    function checkCurrentQuestion() {
+      const q = activePool[currentIdx];
+      const st = getQState(practiceState, q);
+      if (st.selected.size === 0 || st.checked) return;
+
+      st.checked = true;
+      const rightSet = new Set(q.correct);
+      st.isCorrect = st.selected.size === rightSet.size && [...st.selected].every(x => rightSet.has(x));
+
+      if (st.isCorrect) {
+        mistakeIds.delete(q.id);
+      } else {
+        mistakeIds.add(q.id);
+      }
+      saveMistakes();
+      renderPractice();
+    }
+
+    function updatePracticeStats() {
+      let correct = 0;
+      let wrong = 0;
+      activePool.forEach(q => {
+        const st = practiceState[q.id];
+        if (st && st.checked) {
+          if (st.isCorrect) correct++;
+          else wrong++;
+        }
+      });
+      const answered = correct + wrong;
+      const pct = answered ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById('statCurrent').textContent = `${currentIdx + 1} / ${activePool.length}`;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statPercent').textContent = `${pct}%`;
+      document.getElementById('practiceProgress').style.width = `${(answered / activePool.length) * 100}%`;
+    }
+
+    function renderPracticeMap() {
+      const map = document.getElementById('questionMap');
+      map.innerHTML = '';
+      activePool.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'map-dot';
+        if (idx === currentIdx) btn.classList.add('current');
+        const st = practiceState[q.id];
+        if (st && st.checked) {
+          btn.classList.add(st.isCorrect ? 'done-ok' : 'done-err');
+        }
+        btn.textContent = q.id;
+        btn.addEventListener('click', () => {
+          currentIdx = idx;
+          renderPractice();
+        });
+        map.appendChild(btn);
+      });
+    }
+
+    // EXAM MODE
+    function startExam(count) {
+      const shuffled = shuffleArray(QUESTIONS);
+      examPool = count ? shuffled.slice(0, count) : shuffled;
+      examIdx = 0;
+      examState = {};
+      examSecondsLeft = examPool.length * 60;
+
+      document.getElementById('examSetupCard').classList.add('hidden');
+      document.getElementById('examResultCard').classList.add('hidden');
+      document.getElementById('examActiveArea').classList.remove('hidden');
+
+      clearInterval(examTimerInterval);
+      updateTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        examSecondsLeft--;
+        updateTimerDisplay();
+        if (examSecondsLeft <= 0) {
+          finishExam();
+        }
+      }, 1000);
+
+      renderExam();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+      const s = Math.max(0, examSecondsLeft) % 60;
+      document.getElementById('examTimer').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderExam() {
+      const q = examPool[examIdx];
+      const st = getQState(examState, q);
+
+      document.getElementById('examQBadge').textContent = `Сұрақ ${examIdx + 1} / ${examPool.length} (#${q.id})`;
+      document.getElementById('examTypeBadge').textContent = typeLabel(q);
+      document.getElementById('examQText').textContent = q.question;
+
+      const list = document.getElementById('examOptionsList');
+      list.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+      st.order.forEach((origIdx, visualIdx) => {
+        const div = document.createElement('div');
+        div.className = 'option-item ' + (q.maxSelect === 1 ? 'single' : 'multi');
+        if (st.selected.has(origIdx)) div.classList.add('selected');
+
+        div.innerHTML = `
+          <div class="option-marker">${letters[visualIdx] || (visualIdx + 1)}</div>
+          <div class="option-label">${q.options[origIdx]}</div>
+        `;
+
+        div.addEventListener('click', () => {
+          if (q.maxSelect === 1) {
+            st.selected.clear();
+            st.selected.add(origIdx);
+          } else {
+            if (st.selected.has(origIdx)) {
+              st.selected.delete(origIdx);
+            } else {
+              if (st.selected.size >= q.maxSelect) {
+                const first = st.selected.values().next().value;
+                st.selected.delete(first);
+              }
+              st.selected.add(origIdx);
+            }
+          }
+          renderExam();
+        });
+
+        list.appendChild(div);
+      });
+
+      document.getElementById('examPrevBtn').disabled = examIdx === 0;
+      document.getElementById('examNextBtn').disabled = examIdx === examPool.length - 1;
+
+      const map = document.getElementById('examMap');
+      map.innerHTML = '';
+      examPool.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'map-dot';
+        if (idx === examIdx) btn.classList.add('current');
+        const ist = examState[item.id];
+        if (ist && ist.selected.size > 0) btn.classList.add('answered');
+        btn.textContent = idx + 1;
+        btn.addEventListener('click', () => {
+          examIdx = idx;
+          renderExam();
+        });
+        map.appendChild(btn);
+      });
+    }
+
+    function finishExam() {
+      clearInterval(examTimerInterval);
+      document.getElementById('examActiveArea').classList.add('hidden');
+      document.getElementById('examResultCard').classList.remove('hidden');
+
+      let score = 0;
+      const review = document.getElementById('examReviewList');
+      review.innerHTML = '';
+
+      examPool.forEach((q, idx) => {
+        const st = getQState(examState, q);
+        const rightSet = new Set(q.correct);
+        const isOk = st.selected.size === rightSet.size && [...st.selected].every(x => rightSet.has(x));
+        if (isOk) {
+          score++;
+          mistakeIds.delete(q.id);
+        } else {
+          mistakeIds.add(q.id);
+        }
+
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'study-item';
+        const userAns = [...st.selected].map(i => q.options[i]).join('; ') || 'Жауап берілмеді';
+        const rightAns = q.correct.map(i => q.options[i]).join('; ');
+
+        itemDiv.innerHTML = `
+          <div class="study-q">${idx + 1}. [#${q.id}] ${q.question}</div>
+          <div style="font-size:0.9rem; margin-bottom:4px; color:${isOk ? 'var(--success)' : 'var(--danger)'}">
+            <strong>Сіздің жауабыңыз:</strong> ${userAns} ${isOk ? '✅' : '❌'}
+          </div>
+          ${!isOk ? `<div style="font-size:0.9rem; color:var(--success)"><strong>Дұрыс жауап:</strong> ${rightAns}</div>` : ''}
+        `;
+        review.appendChild(itemDiv);
+      });
+
+      saveMistakes();
+      const pct = Math.round((score / examPool.length) * 100);
+      document.getElementById('examScoreText').textContent = `${score} / ${examPool.length}`;
+      document.getElementById('examPercentText').textContent = `Дұрыстық деңгейі: ${pct}%`;
+    }
+
+    // STUDY MODE
+    function renderStudy() {
+      const query = document.getElementById('studySearch').value.toLowerCase().trim();
+      const filterType = document.getElementById('studyFilter').value;
+      const container = document.getElementById('studyList');
+      container.innerHTML = '';
+
+      const filtered = QUESTIONS.filter(q => {
+        if (filterType !== 'all' && q.type !== filterType) return false;
+        if (!query) return true;
+        return q.question.toLowerCase().includes(query) ||
+               q.options.some(o => o.toLowerCase().includes(query));
+      });
+
+      filtered.forEach(q => {
+        const card = document.createElement('div');
+        card.className = 'study-item';
+        const optsHtml = q.options.map((opt, idx) => {
+          const isRight = q.correct.includes(idx);
+          return `<div class="study-opt ${isRight ? 'is-right' : ''}">${isRight ? '✓ ' : '• '}${opt}</div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="study-q">#${q.id}. ${q.question} <span class="badge" style="margin-left:6px;">${q.maxSelect} жауап</span></div>
+          ${optsHtml}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Mode Switching
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+
+        document.getElementById('practiceSection').classList.add('hidden');
+        document.getElementById('examSection').classList.add('hidden');
+        document.getElementById('studySection').classList.add('hidden');
+
+        if (currentMode === 'practice') {
+          activePool = [...QUESTIONS];
+          currentIdx = 0;
+          document.getElementById('practiceSection').classList.remove('hidden');
+          renderPractice();
+        } else if (currentMode === 'mistakes') {
+          activePool = QUESTIONS.filter(q => mistakeIds.has(q.id));
+          currentIdx = 0;
+          document.getElementById('practiceSection').classList.remove('hidden');
+          renderPractice();
+        } else if (currentMode === 'exam') {
+          document.getElementById('examSection').classList.remove('hidden');
+        } else if (currentMode === 'study') {
+          document.getElementById('studySection').classList.remove('hidden');
+          renderStudy();
+        }
+      });
+    });
+
+    // Controls
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (currentIdx > 0) { currentIdx--; renderPractice(); }
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (currentIdx < activePool.length - 1) { currentIdx++; renderPractice(); }
+    });
+    document.getElementById('checkBtn').addEventListener('click', checkCurrentQuestion);
+    document.getElementById('resetPracticeBtn').addEventListener('click', () => {
+      practiceState = {};
+      currentIdx = 0;
+      renderPractice();
+    });
+
+    document.getElementById('startExam40Btn').addEventListener('click', () => startExam(40));
+    document.getElementById('startExamAllBtn').addEventListener('click', () => startExam(null));
+    document.getElementById('examPrevBtn').addEventListener('click', () => {
+      if (examIdx > 0) { examIdx--; renderExam(); }
+    });
+    document.getElementById('examNextBtn').addEventListener('click', () => {
+      if (examIdx < examPool.length - 1) { examIdx++; renderExam(); }
+    });
+    document.getElementById('finishExamBtn').addEventListener('click', finishExam);
+    document.getElementById('restartExamBtn').addEventListener('click', () => {
+      document.getElementById('examResultCard').classList.add('hidden');
+      document.getElementById('examSetupCard').classList.remove('hidden');
+    });
+
+    document.getElementById('studySearch').addEventListener('input', renderStudy);
+    document.getElementById('studyFilter').addEventListener('change', renderStudy);
+
+    document.getElementById('shuffleToggle').addEventListener('click', (e) => {
+      shuffleOptions = !shuffleOptions;
+      e.target.textContent = `🔀 Нұсқаларды араластыру: ${shuffleOptions ? 'ҚОСУЛЫ' : 'ӨШІРУЛІ'}`;
+      practiceState = {};
+      renderPractice();
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (currentMode !== 'practice' && currentMode !== 'mistakes') return;
+      if (e.key === 'ArrowRight' && currentIdx < activePool.length - 1) {
+        currentIdx++;
+        renderPractice();
+      } else if (e.key === 'ArrowLeft' && currentIdx > 0) {
+        currentIdx--;
+        renderPractice();
+      } else if (e.key === 'Enter') {
+        checkCurrentQuestion();
+      }
+    });
+
+    // Init
+    saveMistakes();
+    renderPractice();
+  </script>
+</body>
+</html>
